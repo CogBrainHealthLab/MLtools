@@ -204,27 +204,22 @@ pred.allmodels.bysex=function(train_outcome, train_feat,train_sex,test_outcome, 
       if (harm == "combat") {
         
         # 1. Fit ComBat using training data only
-        combat.mod = comfam(
-          data = data.matrix(train_feat.bysex[[sex]]),
-          bat = factor(train_site.bysex[[sex]]),
-          covar = NULL,
-          model = model,
-          formula = formula,
-          eb = eb
-        )
+        combat.mod = comfam(data = data.matrix(train_feat.bysex[[sex]]),
+                            bat = factor(train_site.bysex[[sex]]),
+                            covar = NULL,
+                            model = model,
+                            formula = formula,
+                            eb = eb)
         
         # 2. Harmonize training data
         train_feat.bysex[[sex]] = combat.mod$dat.combat
         
-        # 3. Estimate adjustment for unseen Site D
-        #    using imaging data only
-        test.harmonized = predict(
-          combat.mod,
-          newdata = data.matrix(test_feat.bysex[[sex]]),
-          newbat = factor(test_site.bysex[[sex]]),
-          newcovar = NULL,
-          eb = eb
-        )
+        # 3. Estimate adjustment for unseen Site using imaging data only
+        test.harmonized = predict(combat.mod,
+                                  newdata = data.matrix(test_feat.bysex[[sex]]),
+                                  newbat = factor(test_site.bysex[[sex]]),
+                                  newcovar = NULL,
+                                  eb = eb)
         
         # 4. Extract harmonized testing features
         test_feat.bysex[[sex]] = test.harmonized$dat.combat
