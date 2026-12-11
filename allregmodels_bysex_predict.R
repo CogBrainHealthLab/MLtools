@@ -5,10 +5,11 @@
 #' 1. This approach uses ComBat-Predict to apply the harmonization parameters from the training dataset 
 #' to the testing dataset, such that information from the testing dataset is not leaked during the harmonization procedure
 #' 2. the outcome (i.e., age) is no longer included as a covariate during harmonization by default because the inclusion of 
-#' this age covariate would mean that the testing dataset's age information would be leaked
+#' this age covariate would mean that the testing dataset's age information would be leaked. 
+#' This would also mean that the combat GAM option will only include an intercept term and will not model age in a non-linear manner
 #' when the harmonization model is applied to the testing dataset
 #' 3. eb is set to TRUE by default, this is needed to adjust the harmonized model for the new site.
-#' 
+#' 4. The covbat (for FC) option currently does not work because predict doesnt work with covbat models
 #' 
 #' Fits multiple regression models separately for males and females using
 #' training data, evaluates their predictive performance on an independent
